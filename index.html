@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --teal:#0ECFB8;--pink:#F472B6;--gold:#FBBF24;--red:#F43F5E;--blue:#38BDF8;
+    --purple:#A78BFA;--dark:#060D1A;--text:#F0F6FF;--muted:#7A8FAD;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(6,13,26,0.97),transparent);}
+  .nav-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:28px;}
+  .nav-logo span:nth-child(1){color:var(--teal);}
+  .nav-logo span:nth-child(2){color:var(--blue);}
+  .nav-logo span:nth-child(3){color:var(--teal);}
+  .nav-logo span:nth-child(4){color:var(--text);}
+  .nav-logo span:nth-child(5){color:var(--red);}
+  .nav-logo span:nth-child(6){color:var(--gold);}
+  .nav-logo span:nth-child(7){color:var(--teal);}
+  .nav-logo span:nth-child(8){color:var(--pink);}
+  .nav-logo span:nth-child(9){color:var(--red);}
+  .nav-logo span:nth-child(10){color:var(--blue);}
+  .nav-logo span:nth-child(11){color:var(--gold);}
+  .nav-logo span:nth-child(12){color:var(--pink);}
+  nav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;}
+  nav a:hover{color:var(--teal);}
+  .nav-links{display:flex;gap:32px;}
+
+  /* HERO */
+  .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 48px;position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(14,207,184,0.13) 0%, transparent 55%),
+      radial-gradient(ellipse at 15% 70%, rgba(244,114,182,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 10%, rgba(56,189,248,0.08) 0%, transparent 45%);
+    pointer-events:none;}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+  .hero-tag{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--teal);margin-bottom:24px;opacity:0;animation:fadeUp .8s .2s forwards;}
+  .hero-title{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(60px,10vw,118px);line-height:.95;opacity:0;animation:fadeUp .8s .4s forwards;}
+  .hero-title .fly{color:var(--teal);}
+  .hero-title .mak{color:var(--text);}
+  .hero-sub{font-size:16px;color:var(--muted);font-weight:300;max-width:460px;margin-top:28px;line-height:1.8;opacity:0;animation:fadeUp .8s .7s forwards;}
+  .hero-cta{margin-top:44px;display:flex;gap:16px;opacity:0;animation:fadeUp .8s .9s forwards;}
+  .btn-primary{background:var(--teal);color:#060D1A;padding:14px 32px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+  .btn-primary:hover{background:#0BBAA6;}
+  .btn-outline{background:transparent;color:var(--text);padding:14px 32px;border:1px solid rgba(255,255,255,.15);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+  .btn-outline:hover{border-color:var(--pink);color:var(--pink);}
+  .hero-scroll{position:absolute;bottom:40px;left:48px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;}
+  .hero-scroll::before{content:'';display:block;width:40px;height:1px;background:var(--muted);}
+  .hero-plane{position:absolute;right:-60px;top:50%;transform:translateY(-50%);font-size:340px;opacity:.025;pointer-events:none;animation:planeDrift 20s ease-in-out infinite;}
+
+  /* PILOT BAR */
+  .pilot-bar{padding:28px 48px;background:linear-gradient(135deg,rgba(14,207,184,.07),rgba(56,189,248,.05));border-top:1px solid rgba(14,207,184,.2);border-bottom:1px solid rgba(14,207,184,.2);display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+  .pilot-live{display:flex;align-items:center;gap:12px;}
+  .live-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;}
+  .live-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);}
+  .pilot-count-wrap{display:flex;align-items:baseline;gap:12px;}
+  .pilot-count{font-family:'Playfair Display',serif;font-size:52px;color:var(--teal);line-height:1;}
+  .pilot-count-label{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+  .pilot-meta{font-size:12px;color:var(--muted);}
+
+  /* ABOUT */
+  .about{padding:110px 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .about-label{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--pink);margin-bottom:20px;}
+  .about-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,50px);line-height:1.15;margin-bottom:24px;}
+  .about-title em{font-style:italic;color:var(--teal);}
+  .about-text{color:var(--muted);line-height:1.85;font-weight:300;font-size:15px;}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;}
+  .stat-num.c1{color:var(--teal);}
+  .stat-num.c2{color:var(--gold);}
+  .stat-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+  .about-visual{position:relative;height:400px;display:flex;align-items:center;justify-content:center;}
+  .ring1{width:280px;height:280px;border-radius:50%;border:1px solid rgba(14,207,184,.25);display:flex;align-items:center;justify-content:center;position:relative;}
+  .ring1::before{content:'';position:absolute;inset:-24px;border-radius:50%;border:1px solid rgba(244,114,182,.15);}
+  .ring1::after{content:'';position:absolute;inset:-48px;border-radius:50%;border:1px solid rgba(56,189,248,.1);}
+  .about-icon{font-size:80px;opacity:.5;}
+
+  /* FLEET */
+  .fleet{padding:80px 48px 110px;}
+  .section-label{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,50px);line-height:1.15;margin-bottom:56px;}
+  .section-title em{font-style:italic;color:var(--gold);}
+  .fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .fleet-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:40px 32px;position:relative;overflow:hidden;transition:all .3s;cursor:default;}
+  .fleet-card:hover{background:rgba(255,255,255,.045);}
+  .fleet-card:hover .fleet-accent{opacity:1;}
+  .fleet-card:hover .fleet-plane{opacity:.12;}
+  .fleet-accent{position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity .3s;}
+  .fleet-card:nth-child(1) .fleet-accent{background:linear-gradient(to right,var(--teal),var(--blue));}
+  .fleet-card:nth-child(2) .fleet-accent{background:linear-gradient(to right,var(--pink),var(--purple));}
+  .fleet-card:nth-child(3) .fleet-accent{background:linear-gradient(to right,var(--gold),var(--red));}
+  .fleet-type{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+  .fleet-name{font-family:'Playfair Display',serif;font-size:38px;margin-bottom:4px;}
+  .fleet-card:nth-child(1) .fleet-name{color:var(--teal);}
+  .fleet-card:nth-child(2) .fleet-name{color:var(--pink);}
+  .fleet-card:nth-child(3) .fleet-name{color:var(--gold);}
+  .fleet-variant{font-size:12px;font-weight:500;letter-spacing:1px;margin-bottom:6px;}
+  .fleet-card:nth-child(1) .fleet-variant{color:var(--blue);}
+  .fleet-card:nth-child(2) .fleet-variant{color:var(--purple);}
+  .fleet-card:nth-child(3) .fleet-variant{color:var(--red);}
+  .fleet-full{font-size:12px;color:var(--muted);margin-bottom:28px;font-weight:300;}
+  .fleet-specs{display:flex;gap:24px;flex-wrap:wrap;}
+  .spec-val{font-size:18px;font-weight:500;color:var(--text);}
+  .spec-key{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+  .fleet-plane{position:absolute;right:20px;bottom:20px;font-size:68px;opacity:.05;transition:opacity .3s;}
+
+  /* JOIN */
+  .join{padding:120px 48px;text-align:center;position:relative;overflow:hidden;}
+  .join-bg{position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 50%,rgba(244,63,94,.07) 0%,transparent 65%),
+    radial-gradient(ellipse at 20% 80%,rgba(167,139,250,.05) 0%,transparent 50%);
+    pointer-events:none;}
+  .join-label{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--red);margin-bottom:20px;}
+  .join-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,72px);line-height:1.1;margin-bottom:20px;}
+  .join-title em{font-style:italic;color:var(--red);}
+  .join-text{color:var(--muted);font-size:16px;font-weight:300;max-width:500px;margin:0 auto 48px;line-height:1.8;}
+  .join-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;padding:18px 48px;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;text-decoration:none;}
+  .join-btn:hover{background:#BE123C;transform:translateY(-2px);}
+  .discord-icon{width:22px;height:22px;fill:white;}
+
+  /* FOOTER */
+  .footer{padding:56px 48px;border-top:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;gap:36px;}
+  .footer-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;}
+  .footer-logo span:nth-child(1){color:var(--teal);}
+  .footer-logo span:nth-child(2){color:var(--blue);}
+  .footer-logo span:nth-child(3){color:var(--teal);}
+  .footer-logo span:nth-child(4){color:var(--text);}
+  .footer-logo span:nth-child(5){color:var(--red);}
+  .footer-logo span:nth-child(6){color:var(--gold);}
+  .footer-logo span:nth-child(7){color:var(--teal);}
+  .footer-logo span:nth-child(8){color:var(--pink);}
+  .footer-logo span:nth-child(9){color:var(--red);}
+  .footer-logo span:nth-child(10){color:var(--blue);}
+  .footer-logo span:nth-child(11){color:var(--gold);}
+  .footer-logo span:nth-child(12){color:var(--pink);}
+  .socials{display:flex;gap:20px;}
+  .social-btn{display:flex;align-items:center;gap:10px;padding:13px 26px;border:1px solid rgba(255,255,255,.08);color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:all .2s;}
+  .social-btn:nth-child(1):hover{border-color:var(--pink);color:var(--pink);}
+  .social-btn:nth-child(2):hover{border-color:var(--red);color:var(--red);}
+  .social-btn svg{width:17px;height:17px;fill:currentColor;}
+  .footer-url{font-size:12px;color:var(--muted);letter-spacing:3px;}
+  .footer-copy{font-size:11px;color:rgba(122,143,173,.4);letter-spacing:2px;}
+
+  .divider{height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.07),transparent);margin:0 48px;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes planeDrift{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-52%) translateX(-18px);}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,207,184,.5);}70%{box-shadow:0 0 0 8px rgba(14,207,184,0);}100%{box-shadow:0 0 0 0 rgba(14,207,184,0);}}
+</style>
+
+<nav>
+  <div class="nav-logo"><span>F</span><span>l</span><span>y</span><span> </span><span>M</span><span>a</span><span>k</span><span>a</span><span>s</span><span>s</span><span>a</span><span>r</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#fleet">Fleet</a>
+    <a href="#join">Join Us</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-plane">✈</div>
+  <p class="hero-tag">Virtual Airline · Makassar, Indonesia</p>
+  <h1 class="hero-title"><span class="fly">Fly</span><br><span class="mak">Makassar</span></h1>
+  <p class="hero-sub">Experience the spirit of Eastern Indonesia from the skies above Sulawesi. Based in Sultan Hasanuddin International Airport, Makassar.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Our Fleet</button>
+    <button class="btn-outline" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Join the Crew</button>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<div class="pilot-bar">
+  <div class="pilot-live">
+    <div class="live-dot"></div>
+    <span class="live-label">Active Now</span>
+  </div>
+  <div class="pilot-count-wrap">
+    <div class="pilot-count">99+</div>
+    <div class="pilot-count-label">Pilots Online</div>
+  </div>
+  <p class="pilot-meta">Fly Makassar · VATSIM Network</p>
+</div>
+
+<div class="divider"></div>
+
+<section class="about" id="about">
+  <div>
+    <p class="about-label">Who We Are</p>
+    <h2 class="about-title">The Spirit of <em>Indonesia</em>, From the East</h2>
+    <p class="about-text">Fly Makassar is a virtual airline on the VATSIM network, proudly representing the gateway to Eastern Indonesia. We bring the culture, warmth, and spirit of Makassar and Sulawesi to the virtual skies.</p>
+    <div class="about-stats">
+      <div><div class="stat-num c1">3</div><div class="stat-label">Aircraft Types</div></div>
+      <div><div class="stat-num c2">UPG</div><div class="stat-label">Home Base</div></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="ring1"><span class="about-icon">✈</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="fleet" id="fleet">
+  <p class="section-label">Our Aircraft</p>
+  <h2 class="section-title">The <em>Fleet</em></h2>
+  <div class="fleet-grid">
+
+    <div class="fleet-card">
+      <div class="fleet-accent"></div>
+      <p class="fleet-type">Narrowbody</p>
+      <h3 class="fleet-name">B737</h3>
+      <p class="fleet-variant">737-800</p>
+      <p class="fleet-full">Boeing 737-800</p>
+      <div class="fleet-specs">
+        <div><div class="spec-val">162</div><div class="spec-key">Seats</div></div>
+        <div><div class="spec-val">5,765 km</div><div class="spec-key">Range</div></div>
+      </div>
+      <div class="fleet-plane">✈</div>
+    </div>
+
+    <div class="fleet-card">
+      <div class="fleet-accent"></div>
+      <p class="fleet-type">Narrowbody</p>
+      <h3 class="fleet-name">A320</h3>
+      <p class="fleet-variant">A320 CEO</p>
+      <p class="fleet-full">Airbus A320 CEO</p>
+      <div class="fleet-specs">
+        <div><div class="spec-val">150</div><div class="spec-key">Seats</div></div>
+        <div><div class="spec-val">6,150 km</div><div class="spec-key">Range</div></div>
+      </div>
+      <div class="fleet-plane">✈</div>
+    </div>
+
+    <div class="fleet-card">
+      <div class="fleet-accent"></div>
+      <p class="fleet-type">Widebody</p>
+      <h3 class="fleet-name">A340</h3>
+      <p class="fleet-variant">A340-600</p>
+      <p class="fleet-full">Airbus A340-600</p>
+      <div class="fleet-specs">
+        <div><div class="spec-val">380</div><div class="spec-key">Seats</div></div>
+        <div><div class="spec-val">14,450 km</div><div class="spec-key">Range</div></div>
+      </div>
+      <div class="fleet-plane">✈</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="join" id="join">
+  <div class="join-bg"></div>
+  <p class="join-label">Join the Crew</p>
+  <h2 class="join-title">Ready to <em>Fly</em>?</h2>
+  <p class="join-text">Become part of the Fly Makassar family on VATSIM. Join our Discord community, fly our routes, and represent the spirit of Indonesia in the virtual skies.</p>
+  <a href="https://discord.gg/xAdsTNJuRu" target="_blank" class="join-btn">
+    <svg class="discord-icon" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.055a19.928 19.928 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    Join on Discord
+  </a>
+</section>
+
+<div class="divider"></div>
+
+<footer class="footer">
+  <div class="footer-logo"><span>F</span><span>l</span><span>y</span><span> </span><span>M</span><span>a</span><span>k</span><span>a</span><span>s</span><span>s</span><span>a</span><span>r</span></div>
+  <div class="socials">
+    <a href="https://tiktok.com/@flymakassar.asia" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+      TikTok
+    </a>
+    <a href="https://www.youtube.com/channel/UCPrtv7bzBElDC5EY7udKp0Q" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      YouTube
+    </a>
+  </div>
+  <p class="footer-url">www.flymakassar.asia</p>
+  <p class="footer-copy">© 2026 Fly Makassar · Virtual Airline · VATSIM</p>
+</footer>
